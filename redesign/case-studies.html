@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+<title>Customers — Segmental AI</title>
+<meta name="description" content="Five engagements where Segmental's context infrastructure runs in production: fund administration at scale, regulated document production at an S&amp;P 500 financial technology leader, cross-function deployment at HC Global, AR/AP exception handling for the CFO office, and PPM-to-LPA legal sync." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  /* Page header — matches the long-form pages */
+  .page-header { padding: var(--sp-5xl) 0 var(--sp-4xl); border-bottom: 1px solid var(--paper-rule); }
+  .page-header-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3xl);
+    display: grid; grid-template-columns: 200px minmax(0, 720px); gap: var(--sp-xl); align-items: baseline; }
+  .page-header-meta { display: flex; flex-direction: column; gap: var(--sp-md); padding-top: var(--sp-sm); }
+  @media (max-width: 1023px) {
+    .page-header-inner { grid-template-columns: 1fr; padding: 0 var(--sp-lg); }
+    .page-header { padding: var(--sp-3xl) 0 var(--sp-2xl); }
+  }
+
+  /* Document sections — same primitives used on platform */
+  .doc-section { padding: var(--sp-4xl) 0; border-bottom: 1px solid var(--paper-divider); }
+  .doc-section:last-of-type { border-bottom: none; }
+  .doc-section-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3xl);
+    display: grid; grid-template-columns: 200px minmax(0, 720px); gap: var(--sp-xl); }
+  @media (max-width: 1023px) {
+    .doc-section-inner { grid-template-columns: 1fr; padding: 0 var(--sp-lg); }
+    .doc-section { padding: var(--sp-3xl) 0; }
+  }
+  .doc-margin { padding-top: 8px; }
+  .doc-main { display: flex; flex-direction: column; gap: var(--sp-lg); }
+  .doc-section-num { font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.06em; color: var(--oxblood); text-transform: uppercase; }
+  .doc-section-num-row { margin-top: var(--sp-sm); font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-tertiary); letter-spacing: 0.06em; text-transform: uppercase; }
+  .doc-step-header { display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .doc-step-action { font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary);
+    letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
+
+  /* Case outcome band — inline figure block within doc-main.
+     Hairline rule top + bottom (not a card; reads as a document insert).
+     Smaller than the Home stats band by design, so the two patterns don't compete. */
+  .case-outcome { margin-top: var(--sp-md); padding: var(--sp-xl) 0;
+    border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule);
+    background: transparent; }
+  .case-outcome-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-tertiary);
+    margin-bottom: var(--sp-md); }
+  .case-outcome-grid { display: grid; gap: var(--sp-xl);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-outcome-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 720px) {
+    .case-outcome-grid,
+    .case-outcome-grid.is-three { grid-template-columns: 1fr; gap: var(--sp-lg); }
+  }
+  .case-outcome-figure { display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .case-outcome-num { font-family: var(--font-mono); font-weight: 500;
+    font-size: clamp(1.625rem, 2.4vw, 2rem); line-height: 1.05;
+    color: var(--oxblood); font-feature-settings: 'tnum' 1, 'zero' 1;
+    letter-spacing: -0.005em; }
+  .case-outcome-num .unit { margin-left: 0.1em; }
+  .case-outcome-desc { font-family: var(--font-sans); font-size: 13px; line-height: 1.55;
+    color: var(--ink-secondary); max-width: 32ch; }
+
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="index.html" class="ds-nav-link">Home</a></li>
+      <li><a href="platform.html" class="ds-nav-link">Platform</a></li>
+      <li><a href="case-studies.html" class="ds-nav-link is-active">Customers</a></li>
+      <li><a href="insights.html" class="ds-nav-link">Insights</a></li>
+      <li><a href="company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="index.html#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="case-studies.html" class="is-active">Customers</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="company.html">About Us</a></li>
+  </ul>
+  <a href="index.html#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <header class="page-header" aria-labelledby="page-title">
+    <div class="page-header-inner">
+      <div class="page-header-meta">
+        <span class="ds-kicker">
+          <span class="ds-kicker-dot"></span>
+          CUSTOMERS
+        </span>
+      </div>
+      <div>
+        <h1 class="ds-display ds-reveal" data-stagger="1" id="page-title" style="max-width: 22ch;">
+          See where Segmental is <span class="ds-highlight">already</span> transforming finance operations.
+        </h1>
+        <p class="ds-body-lead ds-reveal" data-stagger="2" style="margin-top: var(--sp-lg);">
+          From fund administration to regulated document production, Segmental is live inside the workflows that our customers depend on every day.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- §1 — Fund Administration -->
+  <article class="doc-section" id="fund-admin" aria-labelledby="c1-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§1</div>
+        <div class="doc-section-num-row">Case 01</div>
+      </div>
+      <div class="doc-main">
+        <div class="doc-step-header">
+          <span class="doc-step-action">Fund Administration · Workflows at Scale</span>
+          <h2 class="ds-headline" id="c1-h">Expanding review coverage ninefold at a top U.S. fund administrator.</h2>
+        </div>
+        <p class="ds-body">
+          One of the largest U.S. fund administrators runs operations across thousands of funds, each with its own documents, rules, and exceptions. Resolving a single question used to mean weeks of email, calls, and manual review.
+        </p>
+        <p class="ds-body">
+          Segmental moved the firm's core workflows into a structured operating layer organized around each fund's documents, rules, and precedents. Known patterns resolve deterministically. New cases route for human review with the relevant context already attached, and every resolved case becomes part of the system's memory.
+        </p>
+
+        <aside class="case-outcome" aria-label="Outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-grid is-three">
+            <div class="case-outcome-figure">
+              <span class="case-outcome-num">9<span class="unit">×</span></span>
+              <span class="case-outcome-desc">Coverage expansion, from a 10% to a 90%+ peak review rate.</span>
+            </div>
+            <div class="case-outcome-figure">
+              <span class="case-outcome-num">0</span>
+              <span class="case-outcome-desc">Errors on workflows resolved by the system.</span>
+            </div>
+            <div class="case-outcome-figure">
+              <span class="case-outcome-num">2<span class="unit">%</span></span>
+              <span class="case-outcome-desc">Escalated to human-in-the-loop review; everything else automated.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <!-- §2 — S&P 500 Company -->
+  <article class="doc-section" id="sp500-company" aria-labelledby="c2-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§2</div>
+        <div class="doc-section-num-row">Case 02</div>
+      </div>
+      <div class="doc-main">
+        <div class="doc-step-header">
+          <span class="doc-step-action">S&amp;P 500 Company · Regulated Document Production</span>
+          <h2 class="ds-headline" id="c2-h">Ten thousand components, deduplicated and templatized.</h2>
+        </div>
+        <p class="ds-body">
+          An S&amp;P 500 global financial technology leader produces regulated documents (prospectuses, Statements of Additional Information, summary prospectuses) for many of the world's largest institutional asset managers. Its production system breaks each document into structured components, nearly ten thousand entries strong. Onboarding a new client meant analysts manually recreating every component from raw PDFs, multiple months per client, with duplication and component-boundary errors that were hard to spot in manual review.
+        </p>
+        <p class="ds-body">
+          Segmental built a document intelligence layer on the firm's production workflow. The system ingests multiple documents at once, clusters related content blocks, surfaces word-level differences, and recommends an action: variable, template, split component, or compliance flag. Analyst decisions feed back into the knowledge graph, so each new client makes the system smarter and onboarding faster.
+        </p>
+
+        <aside class="case-outcome" aria-label="Outcome">
+          <div class="case-outcome-label">Outcome</div>
+          <div class="case-outcome-grid">
+            <div class="case-outcome-figure">
+              <span class="case-outcome-num">~ 10,000</span>
+              <span class="case-outcome-desc">Components in the production library, now deduplicated and pattern-aware.</span>
+            </div>
+            <div class="case-outcome-figure">
+              <span class="case-outcome-num">Guided</span>
+              <span class="case-outcome-desc">Onboarding workflow that drastically cut time from months of manual rebuilding per client.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <!-- §3 — HC Global -->
+  <article class="doc-section" id="hc-global" aria-labelledby="c3-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§3</div>
+        <div class="doc-section-num-row">Case 03</div>
+      </div>
+      <div class="doc-main">
+        <div class="doc-step-header">
+          <span class="doc-step-action">HC Global Fund Services · Cross-Function Deployment</span>
+          <h2 class="ds-headline" id="c3-h">Turning an AI mandate into live workflows across HC Global.</h2>
+        </div>
+        <p class="ds-body">
+          HC Global's leadership made a commitment to becoming an AI-enabled financial services firm. Turning that mandate into production required more than a generic AI tool. Work ran across finance, tax preparation, financial statement production, and KYC, each function carrying its own processes, edge cases, and institutional knowledge.
+        </p>
+        <p class="ds-body">
+          Segmental partnered with HC Global's function leaders to map how work actually moves through the firm, then built systems around HC Global's documents, rules, and business logic. The solution is live in production across fund accounting, tax preparation, financial statements, and KYC.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- §4 — Global Consumer Products Co. / AR-AP -->
+  <article class="doc-section" id="cfo-office" aria-labelledby="c4-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§4</div>
+        <div class="doc-section-num-row">Case 04</div>
+      </div>
+      <div class="doc-main">
+        <div class="doc-step-header">
+          <span class="doc-step-action">Global Consumer Products Company · AR / AP &amp; Exceptions</span>
+          <h2 class="ds-headline" id="c4-h">Resolving the majority of AP exceptions before they reach a human.</h2>
+        </div>
+        <p class="ds-body">
+          Segmental built an AR/AP automation layer powered by a CFO-specific knowledge graph: vendor terms, GL coding logic, payment rules, reconciliation patterns, and historical resolutions. Known answers resolve automatically. When human judgment is needed, the issue escalates with the relevant context attached. The finance function becomes faster, cleaner, and auditable by design.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- §5 — Legal / PPM-LPA -->
+  <article class="doc-section" id="legal-ppm-lpa" aria-labelledby="c5-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§5</div>
+        <div class="doc-section-num-row">Case 05</div>
+      </div>
+      <div class="doc-main">
+        <div class="doc-step-header">
+          <span class="doc-step-action">Law Firm Specializing in Investment Funds · PPM / LPA Sync</span>
+          <h2 class="ds-headline" id="c5-h">Surfacing PPM-to-LPA mappings in minutes.</h2>
+        </div>
+        <p class="ds-body">
+          Legal teams forming a fund manage two documents that must stay aligned: the Private Placement Memorandum and the Limited Partnership Agreement. Each runs hundreds of pages and is revised repeatedly by partners, associates, and outside counsel. Every change in the PPM can create a corresponding change somewhere in the LPA, and attorneys traditionally mapped those dependencies by hand: slow, expensive, and easy to miss.
+        </p>
+        <p class="ds-body">
+          Segmental built a PPM-to-LPA mapping workflow that reads both documents at once. The system identifies dependent provisions, shows side-by-side comparisons, and recommends corresponding updates. Legal teams review and approve every change. Each confirmed mapping becomes a precedent the system uses the next time the firm forms a fund.
+        </p>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="case-studies.html">Customers</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="index.html#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>

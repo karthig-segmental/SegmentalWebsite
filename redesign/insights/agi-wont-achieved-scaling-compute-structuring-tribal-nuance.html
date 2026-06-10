@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="../assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+<title>AGI won't be achieved by scaling compute. It will be achieved by structuring the "Tribal Nuance" we are too lazy to capture. — Segmental AI</title>
+<meta name="description" content="We are entering the &quot;trough of disillusionment&quot; with Enterprise AI. The easy demos are over. The wrapper startups are churning." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<style>
+  /* ============================================================
+     Insights article — long-form reading page on the research-house
+     document grid (200px meta margin + 720px reading column).
+     ============================================================ */
+
+  .article-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3xl); }
+  @media (max-width: 1023px) { .article-inner { padding: 0 var(--sp-lg); } }
+
+  /* Back link */
+  .article-back { padding-top: var(--sp-xl); }
+  .article-back a {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-tertiary);
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    transition: color var(--d-quick) var(--ease-out-quart);
+  }
+  .article-back a:hover, .article-back a:focus-visible { color: var(--oxblood); outline: none; }
+  .article-back svg { transition: transform var(--d-quick) var(--ease-out-quart); }
+  .article-back a:hover svg { transform: translateX(-3px); }
+
+  /* Header — sits on the same document grid as the body, so the meta,
+     title, and byline share the prose column's left edge. */
+  .article-header { padding: var(--sp-2xl) 0 var(--sp-2xl); }
+  .article-header-grid > .article-header-inner { grid-column: 2; }
+  @media (max-width: 1023px) {
+    .article-header-grid > .article-header-inner { grid-column: 1; }
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: var(--sp-sm); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-tertiary);
+    margin-bottom: var(--sp-lg);
+  }
+  .article-meta-dot { width: 3px; height: 3px; border-radius: 9999px; background: var(--ink-faint); flex-shrink: 0; }
+  .article-title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.14;
+    letter-spacing: -0.012em; color: var(--ink-primary); margin: 0; max-width: 28ch; text-wrap: balance;
+  }
+  .article-byline {
+    margin-top: var(--sp-xl); display: flex; align-items: center; gap: var(--sp-sm);
+    padding-top: var(--sp-md); border-top: 1px solid var(--paper-divider); max-width: 60ch;
+  }
+  .article-monogram {
+    width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--paper-elevated); border: 1px solid var(--paper-rule);
+    font-family: var(--font-serif); font-weight: 600; font-size: 13px; color: var(--ink-primary);
+  }
+  .article-byline-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink-primary); }
+  .article-byline-role { font-family: var(--font-sans); font-size: 13px; color: var(--ink-tertiary); }
+
+  /* Hero plate — the article's original cover, uncropped on a tinted band */
+  .article-hero {
+    background: var(--paper-tint); border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule);
+    overflow: hidden;
+  }
+  .article-hero img { display: block; max-width: min(1100px, 100%); max-height: 520px; width: auto; height: auto; margin: 0 auto; }
+
+  /* Body */
+  .article-body { padding: var(--sp-4xl) 0 var(--sp-3xl); }
+  .article-aside { padding-top: 6px; display: flex; flex-direction: column; gap: var(--sp-md); }
+  .article-aside-row { display: flex; flex-direction: column; gap: 2px; }
+  .article-aside-key { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); }
+  .article-aside-val { font-family: var(--font-sans); font-size: 13px; color: var(--ink-secondary); }
+  .article-prose { display: flex; flex-direction: column; gap: var(--sp-lg); }
+  .article-prose > p { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.68; color: var(--ink-primary); margin: 0; max-width: var(--measure); text-wrap: pretty; }
+  .article-prose a { color: var(--ink-primary); text-decoration: none; border-bottom: 1px solid var(--paper-rule); transition: color var(--d-quick) var(--ease-out-quart), border-color var(--d-quick) var(--ease-out-quart); }
+  .article-prose a:hover, .article-prose a:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); outline: none; }
+  .article-subhead { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.006em; color: var(--ink-primary); margin: var(--sp-lg) 0 0; max-width: var(--measure); }
+
+  .article-prose ul, .article-prose ol {
+    margin: 0; padding-left: 1.375rem; max-width: var(--measure);
+    display: flex; flex-direction: column; gap: var(--sp-sm);
+  }
+  .article-prose li { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.62; color: var(--ink-primary); text-wrap: pretty; }
+  .article-prose li::marker { color: var(--ink-tertiary); }
+
+  .article-figure { margin: var(--sp-md) 0; max-width: var(--measure); }
+  .article-figure-surface { background: var(--paper-tint); border: 1px solid var(--paper-rule); overflow: hidden; }
+  .article-figure-surface img { width: 100%; height: auto; display: block; }
+  .article-figcaption {
+    margin-top: var(--sp-sm); padding-top: var(--sp-sm); border-top: 1px solid var(--paper-divider);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-tertiary); line-height: 1.55;
+  }
+
+  .article-quote { margin: var(--sp-lg) 0; padding: var(--sp-lg) 0; border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule); max-width: var(--measure); }
+  .article-quote blockquote { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; letter-spacing: -0.005em; color: var(--ink-primary); max-width: 36ch; }
+
+  /* Source */
+  .article-source { margin-top: var(--sp-2xl); padding-top: var(--sp-lg); border-top: 1px solid var(--paper-rule); max-width: var(--measure); }
+  .article-source-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); display: block; margin-bottom: var(--sp-sm); }
+  .article-source a {
+    font-family: var(--font-sans); font-size: 15px; font-weight: 500; color: var(--ink-primary);
+    text-decoration: none; border-bottom: 1px solid var(--paper-rule); padding-bottom: 2px;
+    transition: color var(--d-quick) var(--ease-out-quart), border-color var(--d-quick) var(--ease-out-quart);
+  }
+  .article-source a:hover, .article-source a:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); outline: none; }
+
+  @media (max-width: 1023px) {
+    .article-aside {
+      flex-direction: row; flex-wrap: wrap; gap: var(--sp-lg);
+      padding: 0 0 var(--sp-lg); margin-bottom: var(--sp-md); border-bottom: 1px solid var(--paper-divider);
+    }
+    .article-body { padding: var(--sp-2xl) 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .article-back svg, .article-back a:hover svg { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="../index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="../assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="../index.html" class="ds-nav-link">Home</a></li>
+      <li><a href="../platform.html" class="ds-nav-link">Platform</a></li>
+      <li><a href="../case-studies.html" class="ds-nav-link">Customers</a></li>
+      <li><a href="../insights.html" class="ds-nav-link is-active">Insights</a></li>
+      <li><a href="../company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="../index.html#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../platform.html">Platform</a></li>
+    <li><a href="../case-studies.html">Customers</a></li>
+    <li><a href="../insights.html" class="is-active">Insights</a></li>
+    <li><a href="../company.html">About Us</a></li>
+  </ul>
+  <a href="../index.html#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <div class="article-inner article-back">
+    <a href="../insights.html">
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+        <path d="M15 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      Insights
+    </a>
+  </div>
+
+  <!-- Article header -->
+  <header class="article-header">
+    <div class="doc-grid article-header-grid">
+      <div class="article-header-inner">
+      <div class="article-meta">
+        <span>Context Infrastructure</span>
+        <span class="article-meta-dot" aria-hidden="true"></span>
+        <span>January 21, 2026</span>
+      </div>
+      <h1 class="article-title ds-reveal" data-stagger="1">AGI won't be achieved by scaling compute. It will be achieved by structuring the "Tribal Nuance" we are too lazy to capture.</h1>
+      <div class="article-byline ds-reveal" data-stagger="2">
+        <span class="article-monogram" aria-hidden="true">JY</span>
+        <span>
+          <span class="article-byline-name">Jim Yuan</span><br />
+          <span class="article-byline-role">Founder &amp; CEO, Segmental AI</span>
+        </span>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero plate: the article's original cover image -->
+  <figure class="article-hero">
+    <img src="../assets/images/insights/agi-wont-achieved-scaling-compute-structuring-tribal-nuance-cover.png" alt="Cover illustration for “AGI won't be achieved by scaling compute. It will be achieved by structuring the &quot;Tribal Nuance&quot; we are too lazy to capture.”" decoding="async" />
+  </figure>
+
+  <!-- Body (document grid: meta margin + reading column) -->
+  <div class="article-body">
+    <div class="article-inner doc-grid">
+      <aside class="article-aside" aria-label="Article details">
+        <div class="article-aside-row"><span class="article-aside-key">Published</span><span class="article-aside-val">January 21, 2026</span></div>
+        <div class="article-aside-row"><span class="article-aside-key">Topic</span><span class="article-aside-val">Context Infrastructure</span></div>
+        <div class="article-aside-row"><span class="article-aside-key">Author</span><span class="article-aside-val">Jim Yuan</span></div>
+      </aside>
+
+      <article class="article-prose">
+
+        <p>We are entering the "trough of disillusionment" with Enterprise AI. The easy demos are over. The wrapper startups are churning. And we are all waking up to the same hard truth:</p>
+
+        <p><strong>You cannot prompt-engineer your way out of a data deficit.</strong></p>
+
+        <p>The current generation of Foundational Models are incredible at reasoning, but they are amnesiacs. They have no memory of <em>why</em> your organization works the way it does. They hallucinate because they are forced to guess across gaps in your data that you haven't bothered to bridge.</p>
+
+        <p><strong>The "Trillion-Dollar" Gap: Nouns vs. Verbs</strong></p>
+
+        <p>There is a defining thesis circulating right now from <a href="https://www.linkedin.com/in/jayagupta10/">Jaya Gupta</a> and <a href="https://www.linkedin.com/in/ashugargvc/">Ashu Garg</a> at <a href="https://www.linkedin.com/company/foundational-capital/">Foundational Capital</a> : "<a href="https://foundationcapital.com/context-graphs-ais-trillion-dollar-opportunity/">Context Graphs are AI's Next Trillion-Dollar Opportunity.</a>"</p>
+
+        <p>We have spent twenty years building "Systems of Record" for <strong>Nouns</strong> (Salesforce for customers, Workday for employees). But we have zero "Systems of Record" for <strong>Verbs</strong> (Decisions, Trade-offs, Exceptions).</p>
+
+        <ul>
+          <li><em>Why</em> did we override the safety protocol on Project X?</li>
+          <li><em>Why</em> did we discount this contract despite the policy?</li>
+          <li><em>Why</em> is this "outdated" document still the source of truth?</li>
+        </ul>
+
+        <p>This <strong>Tribal Knowledge</strong> is the "Last 10%" of the data problem. And in deep tech, the last 10% requires 90% of the effort.</p>
+
+        <p><strong>The "Last 10%" Problem</strong></p>
+
+        <p>During my years at <strong>Google X</strong>, I learned a painful truth about deep tech: The first 90% of a project (the demo) takes 10% of the effort. The last 10%—the gap between "plausible" and "mission-critical"—takes the other 90%.</p>
+
+        <p>We are seeing this play out in Enterprise AI right now. Foundational Models are hitting a wall. We have to be honest: <strong>Hallucination is a feature, not a bug.</strong> These models are designed to dream, not to recall.</p>
+
+        <p>To bridge that final 10% reliability gap, we don't need more compute. We need constraints. We need the "hard work" that most wrappers are trying to avoid.</p>
+
+        <p><strong>The "Google vs. Bing" Problem</strong></p>
+
+        <p>Why does Google Search have 90% market share while Bing has 4%? It’s not because Bing can’t find the weather or the stock price. For 90% of queries—the "head" queries—Bing is excellent. Google won because of the <strong>Last 10%</strong>.</p>
+
+        <p>Google won because when you ask a messy, nuanced, "long-tail" question, it understands the <em>intent</em> behind the keywords. It bridges the gap between what you said and what you meant.</p>
+
+        <p><strong>In the race for Enterprise AGI, this history is repeating itself.</strong></p>
+
+        <p>Right now, most "AI" startups are building the "Bing" of enterprise data. They use off-the-shelf RAG to index your PDFs. They get the easy 80%. They can tell you "What is our vacation policy?" But they fail at the Last 10%—the mission-critical nuance:</p>
+
+        <ul>
+          <li><em>Why</em> did we override the safety protocol on Project X?</li>
+          <li><em>Why</em> is this "approved" document actually invalid in this specific region?</li>
+        </ul>
+
+        <p>That Last 10% is where the trust is earned. And you don’t get there with a wrapper. You get there with <strong>Hard Work</strong>.</p>
+
+        <p><strong>Why Segmental is taking the Hard Road</strong></p>
+
+        <p>At <strong>Segmental</strong>, we are executing on the Context Graph thesis, but we are doing it by tackling the unglamorous data engineering that others ignore.</p>
+
+        <p>A Context Graph isn't just drawing lines between documents. It requires building expressive <strong>Ontologies</strong> that capture the nuance of human work:</p>
+
+        <ul>
+          <li><strong>The Temporal Nuance:</strong> Knowing that a policy document from 2021 is "outdated" but still "historically relevant" for a lawsuit today.</li>
+          <li><strong>The Authority Nuance:</strong> Knowing that a Slack message from the CTO outweighs a Jira ticket from an intern.</li>
+          <li><strong>The Causal Nuance:</strong> Understanding that Decision B happened <em>because</em> of Constraint A.</li>
+        </ul>
+
+        <p>Capturing this is not a magical AI process. It is hard, structural data work. It requires treating "practices as data."</p>
+
+        <p>We are building Segmental for the enterprises that know the difference between a demo that looks cool and a system that actually <em>knows</em>.</p>
+
+        <p>The Trillion-Dollar opportunity is real. But it won't be won by those with the biggest models. It will be won by those willing to do the hard work of structuring the truth.</p>
+
+        <p><strong>The Thesis &amp; The Solution:</strong></p>
+
+        <ul>
+          <li><strong>The Vision:</strong> Read <strong>Jaya Gupta</strong>'s breakdown on why Context is the missing layer: <a href="https://foundationcapital.com/context-graphs-ais-trillion-dollar-opportunity/"><em>“Context Graphs: AI’s Trillion-Dollar Opportunity”</em></a></li>
+          <li><strong>The Execution:</strong> How Segmental is engineering the ontology for the enterprise.</li>
+        </ul>
+
+        <div class="article-source">
+          <span class="article-source-label">Source</span>
+          <a href="https://www.linkedin.com/pulse/agi-wont-achieved-scaling-compute-structuring-tribal-nuance-jim-yuan-3at4c/" rel="noopener">Originally published on LinkedIn</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+</main>
+
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="../index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="../assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../platform.html">Platform</a></li>
+          <li><a href="../case-studies.html">Customers</a></li>
+          <li><a href="../insights.html">Insights</a></li>
+          <li><a href="../company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+
+</body>
+</html>

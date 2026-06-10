@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+<title>Platform — Segmental AI</title>
+<meta name="description" content="Segmental AI platform architecture: context graph, shared ontology, precedence engine, inference economics, and data security." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  /* Long-form document layout */
+  .page-header {
+    padding: var(--sp-5xl) 0 var(--sp-4xl);
+    border-bottom: 1px solid var(--paper-rule);
+  }
+  .page-header-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+    display: grid;
+    grid-template-columns: 200px minmax(0, 720px);
+    gap: var(--sp-xl);
+    align-items: baseline;
+  }
+  .page-header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+    padding-top: var(--sp-sm);
+  }
+  .page-header-meta-row {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .page-header-title { margin: 0; }
+  .page-header-lede { margin-top: var(--sp-lg); }
+  @media (max-width: 1023px) {
+    .page-header-inner { grid-template-columns: 1fr; padding: 0 var(--sp-lg); }
+    .page-header { padding: var(--sp-3xl) 0 var(--sp-2xl); }
+  }
+
+  .doc-section {
+    padding: var(--sp-5xl) 0;
+    border-bottom: 1px solid var(--paper-divider);
+  }
+  .doc-section:last-of-type { border-bottom: none; }
+  .doc-section[id="data-privacy"] { padding: var(--sp-4xl) 0; }
+  .doc-section-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+    display: grid;
+    grid-template-columns: 200px minmax(0, 720px);
+    gap: var(--sp-xl);
+  }
+  @media (max-width: 1023px) {
+    .doc-section-inner { grid-template-columns: 1fr; padding: 0 var(--sp-lg); }
+    .doc-section { padding: var(--sp-3xl) 0; }
+  }
+  .doc-margin { padding-top: 8px; }
+  .doc-main { display: flex; flex-direction: column; gap: var(--sp-lg); }
+  .doc-aside { display: flex; flex-direction: column; gap: var(--sp-md); padding-top: var(--sp-md); }
+  @media (max-width: 1023px) {
+    .doc-aside { padding-top: 0; padding-left: var(--sp-md); border-left: 1px solid var(--paper-divider); margin-top: var(--sp-md); }
+  }
+
+  .doc-section-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--oxblood);
+    text-transform: uppercase;
+  }
+  .doc-section-num-row {
+    margin-top: var(--sp-sm);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Diagram canvas common */
+  .doc-figure {
+    margin: var(--sp-lg) 0 var(--sp-sm);
+    background: var(--paper-canvas);
+  }
+  .doc-figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .doc-figcaption {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: var(--sp-sm);
+    padding-top: var(--sp-sm);
+    border-top: 1px solid var(--paper-divider);
+  }
+
+  /* SVG primitives */
+  .pg-rect {
+    fill: var(--paper-canvas);
+    stroke: var(--paper-rule);
+    stroke-width: 1;
+  }
+  .pg-rect.is-hot {
+    fill: var(--oxblood-tint);
+    stroke: var(--oxblood);
+    stroke-width: 1.5;
+  }
+  .pg-rect.is-anchor {
+    fill: var(--paper-elevated);
+    stroke: var(--ink-primary);
+    stroke-width: 1.5;
+  }
+  .pg-line {
+    stroke: var(--paper-rule);
+    stroke-width: 1;
+    fill: none;
+  }
+  .pg-line.is-hot {
+    stroke: var(--oxblood-soft);
+    stroke-width: 1;
+  }
+  .pg-line.is-emph {
+    stroke: var(--ink-primary);
+    stroke-width: 1.5;
+  }
+  .pg-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--ink-primary);
+  }
+  .pg-text.is-anchor { font-weight: 500; }
+  .pg-text.is-hot { fill: var(--oxblood-deep); font-weight: 500; }
+  .pg-text.is-muted { fill: var(--ink-tertiary); }
+  .pg-cluster {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-tertiary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pg-axis-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-tertiary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pg-dot { fill: var(--oxblood); }
+  .pg-boundary {
+    fill: none;
+    stroke: var(--ink-primary);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+  .pg-boundary-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--ink-primary);
+  }
+  .pg-arrow { fill: var(--ink-primary); }
+
+  /* Definition list — the hero "five layers" contents preview and the
+     in-section spec lists (e.g. §1 Traceable / Versioned / Integrated).
+     Hairline-ruled rows, not cards: term in a left column, definition at
+     right. Reads like a glossary in a research document. */
+  .doc-deflist {
+    margin: var(--sp-lg) 0 var(--sp-sm);
+    border-top: 1px solid var(--paper-rule);
+  }
+  .doc-deflist-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--sp-lg);
+    padding: var(--sp-md) 0;
+    border-bottom: 1px solid var(--paper-divider);
+    align-items: baseline;
+  }
+  .doc-deflist-term {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink-primary);
+    margin: 0;
+  }
+  .doc-deflist-desc {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    margin: 0;
+    max-width: 56ch;
+  }
+  .doc-deflist-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-tertiary);
+    margin-right: 0.55em;
+    letter-spacing: 0.02em;
+  }
+  /* Contents-list terms link down to their matching section. Oxblood
+     appears only on hover/focus, so the at-rest accent budget is untouched. */
+  .doc-deflist--contents .doc-deflist-term a {
+    color: var(--ink-primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--d-quick) var(--ease-out-quart),
+                border-color var(--d-quick) var(--ease-out-quart);
+  }
+  .doc-deflist--contents .doc-deflist-term a:hover,
+  .doc-deflist--contents .doc-deflist-term a:focus-visible {
+    color: var(--oxblood);
+    border-bottom-color: var(--oxblood);
+    outline: none;
+  }
+  @media (max-width: 720px) {
+    .doc-deflist-row {
+      grid-template-columns: 1fr;
+      gap: var(--sp-xs);
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="index.html" class="ds-nav-link">Home</a></li>
+      <li><a href="platform.html" class="ds-nav-link is-active">Platform</a></li>
+      <li><a href="case-studies.html" class="ds-nav-link">Customers</a></li>
+      <li><a href="insights.html" class="ds-nav-link">Insights</a></li>
+      <li><a href="company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="index.html#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="platform.html" class="is-active">Platform</a></li>
+    <li><a href="case-studies.html">Customers</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="company.html">About Us</a></li>
+  </ul>
+  <a href="index.html#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <!-- Page header (research-paper style) -->
+  <header class="page-header" aria-labelledby="page-title">
+    <div class="page-header-inner">
+      <div class="page-header-meta">
+        <span class="ds-kicker">
+          <span class="ds-kicker-dot"></span>
+          PLATFORM
+        </span>
+      </div>
+      <div>
+        <h1 class="ds-display page-header-title ds-reveal" data-stagger="1" id="page-title" style="max-width: 18ch;">
+          The platform, in five <span class="ds-highlight">interlocking</span> layers.
+        </h1>
+        <p class="ds-body-lead page-header-lede ds-reveal" data-stagger="2">
+          The Segmental platform is built in five interlocking layers to transform your financial workflows:
+        </p>
+        <dl class="doc-deflist doc-deflist--contents ds-reveal" data-stagger="3">
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term"><a href="#context-graph"><span class="doc-deflist-num">§1</span>Context Graph</a></dt>
+            <dd class="doc-deflist-desc">Maps the entities, documents, and ERP relationships already inside your firm.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term"><a href="#ontology"><span class="doc-deflist-num">§2</span>Shared Ontology</a></dt>
+            <dd class="doc-deflist-desc">Aligns and resolves the exact same concepts across all your disconnected systems.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term"><a href="#precedence"><span class="doc-deflist-num">§3</span>Precedence Engine</a></dt>
+            <dd class="doc-deflist-desc">Converts repeated human judgment into reusable automation rules.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term"><a href="#inference"><span class="doc-deflist-num">§4</span>Inference Economics</a></dt>
+            <dd class="doc-deflist-desc">Creates compounding efficiency gains the more the system learns.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term"><a href="#data-privacy"><span class="doc-deflist-num">§5</span>Security</a></dt>
+            <dd class="doc-deflist-desc">Your data never leaves your perimeter.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <!-- §1 Context Graph -->
+  <article class="doc-section" id="context-graph" aria-labelledby="s1-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§1</div>
+        <div class="doc-section-num-row">Context</div>
+      </div>
+      <div class="doc-main">
+        <h2 class="ds-headline" id="s1-h">Your operating knowledge, mapped.</h2>
+        <p class="ds-body">
+          Segmental transforms the disconnected entities, documents, decisions, and rules already inside your firm into a single, deterministic context graph.
+        </p>
+
+        <dl class="doc-deflist">
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term">Traceable</dt>
+            <dd class="doc-deflist-desc">Every data point is directly auditable to its origin source.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term">Versioned</dt>
+            <dd class="doc-deflist-desc">Permanently timestamped and updated to its latest revision.</dd>
+          </div>
+          <div class="doc-deflist-row">
+            <dt class="doc-deflist-term">Integrated</dt>
+            <dd class="doc-deflist-desc">Dynamically linked directly to the live finance workflows that rely on it.</dd>
+          </div>
+        </dl>
+
+        <figure class="doc-figure">
+          <svg viewBox="0 0 800 380" role="img" aria-labelledby="s1-svg-t s1-svg-d" xmlns="http://www.w3.org/2000/svg">
+            <title id="s1-svg-t">Context Layer topology</title>
+            <desc id="s1-svg-d">Sources inside the firm flow into the Segmental context layer; the layer produces structured outputs with full lineage.</desc>
+
+            <!-- Client environment boundary (dashed perimeter) wrapping the
+                 whole topology: sources, Context Layer, and outputs all sit
+                 inside one contiguous environment. -->
+            <rect class="pg-boundary" x="40" y="40" width="750" height="300"/>
+            <text class="pg-boundary-label" x="56" y="32">CLIENT ENVIRONMENT · KEY MATERIAL</text>
+
+            <!-- Sources cluster (inside boundary). -->
+            <text class="pg-cluster" x="60" y="111">SOURCES</text>
+            <g><rect class="pg-rect" x="60" y="125" width="150" height="30"/><text class="pg-text" x="74" y="144">LPAs · Side letters</text></g>
+            <g><rect class="pg-rect" x="60" y="165" width="150" height="30"/><text class="pg-text" x="74" y="184">Fund admin DB</text></g>
+            <g><rect class="pg-rect" x="60" y="205" width="150" height="30"/><text class="pg-text" x="74" y="224">ERP records</text></g>
+            <g><rect class="pg-rect" x="60" y="245" width="150" height="30"/><text class="pg-text" x="74" y="264">Inboxes · Notes</text></g>
+
+            <!-- Edges from sources to Context Layer. -->
+            <line class="pg-line is-emph" x1="210" y1="140" x2="270" y2="170"/>
+            <line class="pg-line is-emph" x1="210" y1="180" x2="270" y2="190"/>
+            <line class="pg-line is-emph" x1="210" y1="220" x2="270" y2="210"/>
+            <line class="pg-line is-emph" x1="210" y1="260" x2="270" y2="230"/>
+
+            <!-- Segmental Context Layer anchor. -->
+            <g>
+              <rect class="pg-rect is-anchor" x="270" y="150" width="200" height="100"/>
+              <text class="pg-text is-anchor" x="370" y="180" text-anchor="middle">Segmental</text>
+              <text class="pg-text is-muted" x="370" y="200" text-anchor="middle">Context Layer</text>
+              <text class="pg-text is-muted" x="370" y="218" text-anchor="middle" style="font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;">/ in-tenant</text>
+              <text class="pg-text is-muted" x="370" y="234" text-anchor="middle" style="font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;">/ permission-aware</text>
+            </g>
+
+            <!-- Outputs flow from Context Layer to controlled outputs. -->
+            <line class="pg-line is-emph" x1="470" y1="180" x2="620" y2="120"/>
+            <polygon class="pg-arrow" points="620,120 612,116 614,126"/>
+
+            <line class="pg-line is-emph" x1="470" y1="200" x2="620" y2="200"/>
+            <polygon class="pg-arrow" points="620,200 612,196 612,204"/>
+
+            <line class="pg-line is-emph" x1="470" y1="220" x2="620" y2="280"/>
+            <polygon class="pg-arrow" points="620,280 614,274 612,284"/>
+
+            <!-- Outputs (inside boundary). -->
+            <text class="pg-cluster" x="620" y="76">CONTROLLED OUTPUTS</text>
+            <g><rect class="pg-rect" x="620" y="100" width="160" height="30"/><text class="pg-text" x="634" y="119">Exception flags</text></g>
+            <g><rect class="pg-rect is-hot" x="620" y="184" width="160" height="30"/><text class="pg-text is-anchor" x="634" y="203" style="fill: var(--oxblood-deep);">ERP-ready files</text></g>
+            <g><rect class="pg-rect" x="620" y="262" width="160" height="30"/><text class="pg-text" x="634" y="281">Audit trail</text></g>
+
+            <!-- Human review feedback annotation. -->
+            <line class="pg-line" x1="370" y1="290" x2="370" y2="253" stroke-dasharray="3 4" style="stroke: var(--ink-tertiary);"/>
+            <polygon class="pg-arrow" points="370,250 366,260 374,260" style="fill: var(--ink-tertiary);"/>
+            <text class="pg-text is-muted" text-anchor="middle" style="font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;">
+              <tspan x="370" y="305">human review</tspan>
+              <tspan x="370" y="317">exceptions only</tspan>
+            </text>
+
+            <!-- Bottom imprint. -->
+            <text class="pg-cluster" x="60" y="375">DATA INSIDE BOUNDARY · OUTPUTS GATED · NO UPSTREAM RETURN</text>
+          </svg>
+          <figcaption class="doc-figcaption">Fig. 1 — Sources inside the firm enter the context layer; outputs leave with their full lineage attached.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- §2 Business Ontology -->
+  <article class="doc-section" id="ontology" aria-labelledby="s2-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§2</div>
+        <div class="doc-section-num-row">Ontology</div>
+      </div>
+      <div class="doc-main">
+        <h2 class="ds-headline" id="s2-h">A shared operating model for finance workflows.</h2>
+        <p class="ds-body">
+          Connect your financial operations under one shared system of logic. Segmental standardizes the definitions, relationships, and decision rules used across your firm. By bringing disparate workflows onto the same foundation, the exact same rules effortlessly scale to drive onboarding, LPA review, AP / AR, workpapers, ERP cleanup, and reporting.
+        </p>
+
+        <figure class="doc-figure">
+          <svg viewBox="0 0 800 360" role="img" aria-labelledby="s2-svg-t s2-svg-d" xmlns="http://www.w3.org/2000/svg">
+            <title id="s2-svg-t">Business Ontology hierarchy</title>
+            <desc id="s2-svg-d">Top-level domain concepts branching into entities and rules, then into downstream workflows.</desc>
+
+            <!-- Top-level: Firm Ontology -->
+            <g>
+              <rect class="pg-rect is-anchor" x="320" y="20" width="160" height="40"/>
+              <text class="pg-text is-anchor" x="400" y="46" text-anchor="middle">Firm Ontology</text>
+            </g>
+
+            <!-- Tier 2: 4 domains -->
+            <line class="pg-line" x1="400" y1="60" x2="100" y2="120"/>
+            <line class="pg-line" x1="400" y1="60" x2="300" y2="120"/>
+            <line class="pg-line" x1="400" y1="60" x2="500" y2="120"/>
+            <line class="pg-line" x1="400" y1="60" x2="700" y2="120"/>
+
+            <g><rect class="pg-rect" x="40" y="120" width="120" height="32"/><text class="pg-text" x="100" y="141" text-anchor="middle">Entities</text></g>
+            <g><rect class="pg-rect" x="240" y="120" width="120" height="32"/><text class="pg-text" x="300" y="141" text-anchor="middle">Documents</text></g>
+            <g><rect class="pg-rect" x="440" y="120" width="120" height="32"/><text class="pg-text" x="500" y="141" text-anchor="middle">Rules</text></g>
+            <g><rect class="pg-rect" x="640" y="120" width="120" height="32"/><text class="pg-text" x="700" y="141" text-anchor="middle">Workflows</text></g>
+
+            <!-- Tier 3: example children -->
+            <line class="pg-line" x1="100" y1="152" x2="100" y2="200"/>
+            <line class="pg-line" x1="300" y1="152" x2="300" y2="200"/>
+            <line class="pg-line" x1="500" y1="152" x2="500" y2="200"/>
+            <line class="pg-line" x1="700" y1="152" x2="700" y2="200"/>
+
+            <g><rect class="pg-rect" x="40" y="200" width="120" height="32"/><text class="pg-text" x="100" y="221" text-anchor="middle">Fund, Investor</text></g>
+            <g><rect class="pg-rect" x="240" y="200" width="120" height="32"/><text class="pg-text" x="300" y="221" text-anchor="middle">LPA, Side-letter</text></g>
+            <g><rect class="pg-rect" x="440" y="200" width="120" height="32"/><text class="pg-text" x="500" y="221" text-anchor="middle">Allocation rule</text></g>
+            <g><rect class="pg-rect" x="640" y="200" width="120" height="32"/><text class="pg-text" x="700" y="221" text-anchor="middle">Onboarding</text></g>
+
+            <!-- Tier 4: downstream applications -->
+            <line class="pg-line is-emph" x1="100" y1="232" x2="100" y2="285"/>
+            <line class="pg-line is-emph" x1="300" y1="232" x2="300" y2="285"/>
+            <line class="pg-line is-emph" x1="500" y1="232" x2="500" y2="285"/>
+            <line class="pg-line is-emph" x1="700" y1="232" x2="700" y2="285"/>
+
+            <text class="pg-text is-muted" x="100" y="305" text-anchor="middle">→ AP / AR</text>
+            <text class="pg-text is-muted" x="300" y="305" text-anchor="middle">→ LPA review</text>
+            <text class="pg-text is-muted" x="500" y="305" text-anchor="middle">→ ERP cleanup</text>
+            <text class="pg-text is-muted" x="700" y="305" text-anchor="middle">→ Workpapers</text>
+
+            <line class="pg-line" x1="40" y1="335" x2="760" y2="335" stroke-dasharray="2 4"/>
+            <text class="pg-cluster" x="40" y="352">SAME ENTITIES, SAME RULES, EVERY WORKFLOW</text>
+          </svg>
+          <figcaption class="doc-figcaption">Fig. 2 — Ontology hierarchy with shared definitions feeding every downstream workflow.</figcaption>
+        </figure>
+
+        <p class="ds-body">With a single shared ontology, a clause in your LPA, an entity in the fund admin system, and a posting rule in the ERP all point to the exact same canonical definition. Reconciling these systems is no longer a manual task; they are structurally locked, making data drift completely impossible.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- §3 Precedence Engine -->
+  <article class="doc-section" id="precedence" aria-labelledby="s3-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§3</div>
+        <div class="doc-section-num-row">Precedence</div>
+      </div>
+      <div class="doc-main">
+        <h2 class="ds-headline" id="s3-h">Historical judgment becomes reusable logic.</h2>
+        <p class="ds-body">
+          Segmental indexes your firm's institutional memory, converting repeated human interpretations into deterministic rules. Instead of living only in scattered inboxes, isolated workpapers, and individual expert memory, your prior decisions are transformed into permanent operational intelligence.
+        </p>
+
+        <figure class="doc-figure">
+          <svg viewBox="0 0 800 360" role="img" aria-labelledby="s3-svg-t s3-svg-d" xmlns="http://www.w3.org/2000/svg">
+            <title id="s3-svg-t">Precedence Engine flow</title>
+            <desc id="s3-svg-d">Prior decisions feed into a rule synthesis step, which produces deterministic rules applied across future workflows.</desc>
+
+            <!-- Left column: Past decisions -->
+            <text class="pg-cluster" x="20" y="20">PRIOR DECISIONS · CASE LIBRARY</text>
+            <g><rect class="pg-rect" x="20" y="54" width="200" height="28"/><text class="pg-text" x="34" y="72">⌥ Inbox · 2023-08-14</text></g>
+            <g><rect class="pg-rect" x="20" y="90" width="200" height="28"/><text class="pg-text" x="34" y="108">⌥ Workpaper · 2024-03-02</text></g>
+            <g><rect class="pg-rect" x="20" y="126" width="200" height="28"/><text class="pg-text" x="34" y="144">⌥ Note · 2024-11-21</text></g>
+            <g><rect class="pg-rect" x="20" y="162" width="200" height="28"/><text class="pg-text" x="34" y="180">⌥ Email · 2025-02-09</text></g>
+            <g><rect class="pg-rect" x="20" y="198" width="200" height="28"/><text class="pg-text" x="34" y="216">⌥ Approval · 2025-07-18</text></g>
+
+            <!-- Edges from cases to engine -->
+            <line class="pg-line" x1="220" y1="68" x2="320" y2="110"/>
+            <line class="pg-line" x1="220" y1="104" x2="320" y2="125"/>
+            <line class="pg-line" x1="220" y1="140" x2="320" y2="140"/>
+            <line class="pg-line" x1="220" y1="176" x2="320" y2="155"/>
+            <line class="pg-line" x1="220" y1="212" x2="320" y2="170"/>
+
+            <!-- Center: synthesis engine -->
+            <g>
+              <rect class="pg-rect is-anchor" x="320" y="100" width="160" height="80"/>
+              <text class="pg-text is-anchor" x="400" y="132" text-anchor="middle">Precedence</text>
+              <text class="pg-text is-anchor" x="400" y="152" text-anchor="middle">Engine</text>
+            </g>
+
+            <!-- Output edges -->
+            <line class="pg-line" x1="480" y1="120" x2="560" y2="70"/>
+            <line class="pg-line" x1="480" y1="140" x2="560" y2="140"/>
+            <line class="pg-line" x1="480" y1="160" x2="560" y2="210"/>
+
+            <!-- Right column: deterministic rules -->
+            <text class="pg-cluster" x="560" y="20">DETERMINISTIC RULES</text>
+            <g><rect class="pg-rect" x="560" y="56" width="220" height="28"/><text class="pg-text" x="574" y="74">Mgmt fee waiver, LP class B</text></g>
+            <g><rect class="pg-rect" x="560" y="126" width="220" height="28"/><text class="pg-text" x="574" y="144">Carry recycling, post-2024</text></g>
+            <g><rect class="pg-rect" x="560" y="196" width="220" height="28"/><text class="pg-text" x="574" y="214">FX hedge, EUR side-letter</text></g>
+
+            <!-- Bottom annotation -->
+            <line class="pg-line" x1="20" y1="270" x2="780" y2="270" stroke-dasharray="2 4"/>
+            <text class="pg-axis-label" x="20" y="295">Inputs: scattered firm-specific judgment</text>
+            <text class="pg-axis-label" x="780" y="295" text-anchor="end">Outputs: typed, auditable, reusable rules</text>
+          </svg>
+          <figcaption class="doc-figcaption">Fig. 3 — Prior decisions across inboxes, workpapers, and expert memory synthesize into a typed rule library.</figcaption>
+        </figure>
+
+        <p class="ds-body">When a rule is invoked, the engine returns the automated answer alongside its complete precedent chain. Instead of an opaque, black-box recommendation like "the system said X," our "learn once, apply everywhere" model shows you exactly why a decision was made, backed by clear history: five prior precedents set by named partners between 2023 and 2025.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- §4 Inference Economics -->
+  <article class="doc-section" id="inference" aria-labelledby="s4-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§4</div>
+        <div class="doc-section-num-row">Economics</div>
+      </div>
+      <div class="doc-main">
+        <h2 class="ds-headline" id="s4-h">Knowledge compounds, accuracy increases, costs fall.</h2>
+        <p class="ds-body">
+          Segmental converts recurring judgment into reusable rules, driving down model costs and accelerating future deployments. By your fifth workflow, your foundational rules and entities are already live, shifting your operations from expensive, probabilistic inferences to instant, deterministic lookups. New workflows only require mapping the delta, not starting from scratch.
+        </p>
+
+        <figure class="doc-figure">
+          <svg viewBox="0 0 800 360" role="img" aria-labelledby="s4-svg-t s4-svg-d" xmlns="http://www.w3.org/2000/svg">
+            <title id="s4-svg-t">Where workflow decisions resolve, and the resulting compute saving</title>
+            <desc id="s4-svg-d">A proportional bar showing 98 percent of workflow decisions resolved instantly by deterministic logic and 2 percent escalated to language models for true exceptions, producing a tenfold reduction in compute cost per workflow.</desc>
+
+            <!-- Numerals: 98 left-aligned over its segment, 2 right-aligned over the sliver -->
+            <text class="pg-text is-anchor" x="80" y="90" style="font-size:56px;">98<tspan style="font-size:30px;">%</tspan></text>
+            <text class="pg-text is-hot" x="720" y="90" text-anchor="end" style="font-size:30px;">2<tspan style="font-size:18px;">%</tspan></text>
+
+            <!-- Proportional split bar (the artifact: 98 / 2 share of decisions) -->
+            <rect class="pg-rect is-anchor" x="80" y="118" width="627" height="60"/>
+            <rect class="pg-rect is-hot" x="707" y="118" width="13" height="60"/>
+
+            <!-- Region labels share one baseline: logic anchored left, exceptions anchored right -->
+            <text class="pg-axis-label" x="80" y="206">Resolved instantly by deterministic logic</text>
+            <text class="pg-axis-label" x="720" y="206" text-anchor="end" style="fill: var(--oxblood-deep);">Escalated to LLMs · true exceptions</text>
+
+            <!-- Net effect: the derived consequence of the split -->
+            <line class="pg-line is-emph" x1="80" y1="252" x2="720" y2="252"/>
+            <text class="pg-text is-anchor" x="80" y="330" style="font-size:52px; fill: var(--oxblood-deep);">10<tspan style="font-size:28px;">×</tspan></text>
+            <text class="pg-axis-label" x="188" y="312">Reduction in compute cost</text>
+            <text class="pg-axis-label" x="188" y="328">per workflow</text>
+          </svg>
+          <figcaption class="doc-figcaption">Fig. 4 — Deterministic logic resolves 98% of decisions; only true exceptions reach an LLM, cutting compute cost per workflow tenfold.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- §5 Security (anchor id kept as data-privacy for stable linking) -->
+  <article class="doc-section" id="data-privacy" aria-labelledby="s5-h">
+    <div class="doc-section-inner">
+      <div class="doc-margin">
+        <div class="doc-section-num">§5</div>
+        <div class="doc-section-num-row">Security</div>
+      </div>
+      <div class="doc-main">
+        <h2 class="ds-headline" id="s5-h">Data remains under your absolute control.</h2>
+        <p class="ds-body">
+          Segmental is deployed natively within your own secure client environment, ensuring that sensitive financial data never leaves your perimeter. Every piece of workflow context, document architecture, and operational output is governed entirely by your existing data boundaries and enterprise policies.
+        </p>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="case-studies.html">Customers</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="index.html#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>

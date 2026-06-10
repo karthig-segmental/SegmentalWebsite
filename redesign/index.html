@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+<title>Segmental AI — Finance Operations, Without the Manual Overhead</title>
+<meta name="description" content="Segmental helps finance teams turn firm-specific rules, prior decisions, ERP mappings, and exception logic into accurate, workflow-ready outputs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  /* ============================================================
+     Home-specific layout
+     ============================================================ */
+
+  .home-hero {
+    padding: var(--sp-5xl) 0 var(--sp-4xl);
+  }
+
+  .home-hero-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--sp-4xl);
+    align-items: center;
+  }
+
+  .home-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+  }
+
+  .home-hero-headline {
+    margin-top: var(--sp-md);
+    max-width: 14ch;
+  }
+
+  .home-hero-lede {
+    margin-top: var(--sp-md);
+    max-width: 48ch;
+  }
+
+  .home-hero-actions {
+    display: flex;
+    gap: var(--sp-md);
+    margin-top: var(--sp-xl);
+    flex-wrap: wrap;
+  }
+
+  .home-hero-diagram {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 500;
+    background: var(--paper-canvas);
+  }
+
+  @media (max-width: 1023px) {
+    .home-hero-inner { grid-template-columns: 1fr; gap: var(--sp-3xl); padding: 0 var(--sp-lg); }
+    .home-hero { padding: var(--sp-4xl) 0 var(--sp-3xl); }
+  }
+
+  /* Section layouts */
+  .home-section {
+    padding: var(--sp-5xl) 0;
+  }
+  @media (max-width: 768px) {
+    .home-section { padding: var(--sp-3xl) 0; }
+  }
+
+  .home-section-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+  }
+  @media (max-width: 768px) {
+    .home-section-inner { padding: 0 var(--sp-lg); }
+  }
+
+  .home-section-grid {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 720px);
+    gap: var(--sp-xl);
+  }
+  @media (max-width: 1023px) {
+    .home-section-grid { grid-template-columns: 1fr; gap: var(--sp-md); }
+  }
+
+  .home-section-kicker { padding-top: 8px; }
+
+  .home-section-body { display: flex; flex-direction: column; gap: var(--sp-lg); }
+  .home-section-body .ds-body { margin-top: var(--sp-sm); }
+
+  /* ============================================================
+     Context Graph diagram — linear input/output flow.
+     Ten oxblood-dotted input labels stack vertically on the left;
+     dashed connectors fan into a central "Context Layer" anchor;
+     a short connector continues to an "Output" box on the right.
+     Replaces the earlier compass layout.
+     ============================================================ */
+
+  /* Input list — 10 labels in a vertical column on the left. */
+  .cg-list-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    fill: var(--ink-primary);
+    letter-spacing: 0.01em;
+  }
+  .cg-bullet {
+    fill: var(--oxblood);
+  }
+
+  /* Central anchor — the "Context Layer" box. Sharp 0px corners (per
+     DESIGN.md), Paper Elevated fill, oxblood border. */
+  .cg-anchor-rect {
+    fill: var(--paper-elevated);
+    stroke: var(--oxblood);
+    stroke-width: 1.25;
+  }
+  .cg-anchor-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--oxblood);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .cg-anchor-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    fill: var(--ink-primary);
+    letter-spacing: -0.012em;
+  }
+  .cg-anchor-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-tertiary);
+    letter-spacing: 0.04em;
+  }
+
+  /* Output box on the right. Paper Canvas with Paper Rule border. */
+  .cg-output-rect {
+    fill: var(--paper-canvas);
+    stroke: var(--paper-rule);
+    stroke-width: 1;
+  }
+  .cg-output-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-tertiary);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .cg-output-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 400;
+    fill: var(--ink-primary);
+    letter-spacing: -0.005em;
+  }
+
+  /* Connectors — oxblood dashed lines. Cycle length is 1.5 + 4 = 5.5
+     units, which keeps the perpetual flow animation's 22-unit shift
+     seamless (4 cycles). */
+  .cg-edge {
+    stroke: var(--oxblood);
+    stroke-width: 1;
+    fill: none;
+    stroke-dasharray: 1.5 4;
+    stroke-linecap: round;
+  }
+
+  /* ============================================================
+     Entrance choreography for the linear flow.
+     1. Inputs stagger top-to-bottom (0–500ms)
+     2. Anchor fades in (550–950ms)
+     3. Edges fade in (900–1400ms) and start the perpetual flow
+     4. Output box arrives (1900–2350ms)
+
+     The flow animation is infinite: stroke-dashoffset cycles
+     continuously, so the beaded dashes appear to stream from each
+     input row, through the merge point, into the Context Layer and
+     out toward the output box. One coherent direction across every
+     edge.
+     ============================================================ */
+
+  /* Initial states: list, anchor, output, and edges all hidden. */
+  .home-cg-diagram .cg-input-row .cg-bullet,
+  .home-cg-diagram .cg-input-row .cg-list-label,
+  .home-cg-diagram .cg-anchor-group rect,
+  .home-cg-diagram .cg-anchor-group text,
+  .home-cg-diagram .cg-output-group rect,
+  .home-cg-diagram .cg-output-group text,
+  .home-cg-diagram .cg-edge {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Inputs stagger 50ms apart, top-to-bottom. */
+    .home-cg-section.is-revealed .cg-input-row .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row .cg-list-label {
+      animation: cg-fade 400ms var(--ease-out-quart) forwards;
+    }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(2) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(2) .cg-list-label { animation-delay: 50ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(3) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(3) .cg-list-label { animation-delay: 100ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(4) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(4) .cg-list-label { animation-delay: 150ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(5) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(5) .cg-list-label { animation-delay: 200ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(6) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(6) .cg-list-label { animation-delay: 250ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(7) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(7) .cg-list-label { animation-delay: 300ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(8) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(8) .cg-list-label { animation-delay: 350ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(9) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(9) .cg-list-label { animation-delay: 400ms; }
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(10) .cg-bullet,
+    .home-cg-section.is-revealed .cg-input-row:nth-of-type(10) .cg-list-label { animation-delay: 450ms; }
+
+    /* Anchor box appears once the input list is fully in. */
+    .home-cg-section.is-revealed .cg-anchor-group rect,
+    .home-cg-section.is-revealed .cg-anchor-group text {
+      animation: cg-fade 450ms var(--ease-out-quart) forwards;
+      animation-delay: 550ms;
+    }
+
+    /* All input edges fade in together at 900ms and immediately
+       begin the perpetual flow cycle. Same direction, same speed:
+       every dash travels along the curve, merging at the Context
+       Layer's left edge. */
+    .home-cg-section.is-revealed .cg-edge-input {
+      animation:
+        cg-fade 500ms var(--ease-out-quart) 900ms forwards,
+        cg-flow 1.8s linear 900ms infinite;
+    }
+
+    /* Output edge fades in slightly after the inputs, flows the same
+       direction so the data appears to continue out the other side
+       of the box. */
+    .home-cg-section.is-revealed .cg-edge-output {
+      animation:
+        cg-fade 500ms var(--ease-out-quart) 1500ms forwards,
+        cg-flow 1.8s linear 1500ms infinite;
+    }
+
+    /* Output box arrives last — the "what comes out the other side"
+       moment that closes the gesture. */
+    .home-cg-section.is-revealed .cg-output-group rect,
+    .home-cg-section.is-revealed .cg-output-group text {
+      animation: cg-fade 450ms var(--ease-out-quart) forwards;
+      animation-delay: 1900ms;
+    }
+  }
+
+  /* Reduced motion: snap to final state, no perpetual flow. */
+  @media (prefers-reduced-motion: reduce) {
+    .home-cg-diagram .cg-input-row .cg-bullet,
+    .home-cg-diagram .cg-input-row .cg-list-label,
+    .home-cg-diagram .cg-anchor-group rect,
+    .home-cg-diagram .cg-anchor-group text,
+    .home-cg-diagram .cg-output-group rect,
+    .home-cg-diagram .cg-output-group text,
+    .home-cg-diagram .cg-edge {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cg-fade {
+    to { opacity: 1; }
+  }
+
+  /* Perpetual flow: stroke-dashoffset cycles by 22 units (4 complete
+     pattern cycles of 5.5 = 1.5 dash + 4 gap) per iteration. Negative
+     direction so dashes move forward along each path. Linear easing
+     for constant speed; ease-in-out would make the flow pulse. */
+  @keyframes cg-flow {
+    to { stroke-dashoffset: -22; }
+  }
+
+  /* ============================================================
+     Comparison ledger — "Today" vs "With Segmental".
+     A document table in the research-house hand: hairline horizontal
+     rules only, mono column heads, serif cells. The Segmental column
+     carries a continuous oxblood-tint band (the sanctioned table
+     highlight), so the contrast reads like a ruled ledger column,
+     not a pair of marketing cards.
+     ============================================================ */
+
+  .home-compare-grid {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--sp-xl);
+  }
+  @media (max-width: 1023px) {
+    .home-compare-grid { grid-template-columns: 1fr; gap: var(--sp-md); }
+  }
+
+  .home-compare-body { display: flex; flex-direction: column; gap: var(--sp-xl); }
+  .home-compare-body .ds-headline { max-width: 26ch; }
+
+  .home-compare {
+    display: grid;
+    grid-template-columns: minmax(150px, 200px) 1fr 1fr;
+    border-top: 1px solid var(--paper-rule);
+  }
+  .hc-cell {
+    padding: var(--sp-lg) var(--sp-xl) var(--sp-lg) 0;
+    border-bottom: 1px solid var(--paper-divider);
+  }
+  .hc-seg {
+    background: var(--oxblood-tint);
+    padding: var(--sp-lg) var(--sp-lg);
+  }
+
+  /* Column heads: mono caps; the Segmental head in oxblood ink. */
+  .hc-colhead-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+  .hc-seg .hc-colhead-label { color: var(--oxblood-deep); }
+  .hc-colhead-summary {
+    margin: var(--sp-sm) 0 0;
+    font-family: var(--font-serif);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+  .hc-head { border-bottom: 1px solid var(--paper-rule); }
+
+  /* Row labels and data cells. The "Today" column recedes
+     (ink-secondary); the Segmental column holds full ink. */
+  .hc-rowlabel {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-primary);
+  }
+  .hc-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+  .hc-seg .hc-text { color: var(--ink-primary); }
+  .hc-row-last { border-bottom: 1px solid var(--paper-rule); }
+
+  /* Mini column labels: read by screen readers always, visible only
+     when the table stacks and the column heads disappear from view. */
+  .hc-mini {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .home-compare { display: block; }
+    .hc-corner { display: none; }
+    .hc-cell { padding: var(--sp-md) 0; }
+    .hc-seg { padding: var(--sp-md) var(--sp-md); }
+    .hc-rowlabel { padding-top: var(--sp-lg); border-bottom: none; }
+    .hc-mini {
+      position: static;
+      width: auto; height: auto;
+      margin: 0 0 4px; clip-path: none;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+    .hc-seg .hc-mini { color: var(--oxblood-deep); }
+  }
+
+  /* Pilot Kit section spacing */
+  .home-pilot-section {
+    padding: var(--sp-4xl) 0 var(--sp-3xl);
+  }
+  .home-pilot-section-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+  }
+  @media (max-width: 768px) {
+    .home-pilot-section-inner { padding: 0 var(--sp-lg); }
+  }
+
+  /* ============================================================
+     Home page layout — single-column typographic hero, Context Graph
+     promoted to a standalone document-grid section, Edra-rhythm
+     breathing on downstream sections. The palette tokens, highlight
+     utility, and --sp-air-* tokens are defined globally in styles.css.
+     ============================================================ */
+
+  /* Hero — single-column typographic, no split with diagram. */
+  .home-hero {
+    padding: var(--sp-air-2) 0 var(--sp-air-1);
+  }
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-lg);
+    align-items: start;
+  }
+  .home-hero-copy {
+    max-width: 800px;
+  }
+  .home-hero-headline {
+    font-size: clamp(2.375rem, 5.2vw, 3.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.018em;
+    max-width: 26ch;
+    margin-top: var(--sp-md);
+    text-wrap: balance;
+  }
+  .home-hero-lede {
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+    line-height: 1.55;
+    max-width: 52ch;
+    margin-top: var(--sp-xl);
+  }
+  .home-hero-actions {
+    margin-top: var(--sp-2xl);
+  }
+  @media (max-width: 1023px) {
+    .home-hero-inner { grid-template-columns: 1fr; gap: var(--sp-lg); }
+    .home-hero { padding: var(--sp-air-1) 0 var(--sp-3xl); }
+  }
+
+  /* Context Graph — dedicated section directly below the hero.
+     Uses the kicker-margin document grid for institutional rhythm. */
+  .home-cg-section {
+    padding: 0 0 var(--sp-air-1);
+  }
+  .home-cg-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--sp-3xl);
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--sp-xl);
+    align-items: start;
+  }
+  .home-cg-kicker { padding-top: 8px; }
+  .home-cg-figure { margin: 0; }
+  .home-cg-diagram {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 500;
+    background: var(--paper-canvas);
+    display: block;
+  }
+  @media (max-width: 1023px) {
+    .home-cg-inner { grid-template-columns: 1fr; padding: 0 var(--sp-lg); gap: var(--sp-md); }
+  }
+
+  /* Edra-rhythm breathing on downstream sections. */
+  .home-section { padding: var(--sp-air-1) 0; }
+  .home-pilot-section { padding: var(--sp-air-1) 0 var(--sp-air-2); }
+  @media (max-width: 768px) {
+    .home-section { padding: var(--sp-3xl) 0; }
+    .home-pilot-section { padding: var(--sp-3xl) 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="index.html" class="ds-nav-link is-active">Home</a></li>
+      <li><a href="platform.html" class="ds-nav-link">Platform</a></li>
+      <li><a href="case-studies.html" class="ds-nav-link">Customers</a></li>
+      <li><a href="insights.html" class="ds-nav-link">Insights</a></li>
+      <li><a href="company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="index.html" class="is-active">Home</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="case-studies.html">Customers</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="company.html">About Us</a></li>
+  </ul>
+  <a href="#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <!-- Hero — single-idea typographic, Variant A "Translate" -->
+  <section class="home-hero" aria-labelledby="hero-headline">
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <span class="ds-kicker ds-reveal" data-stagger="0">
+          <span class="ds-kicker-dot"></span>
+          FINANCE OPERATIONS, WITHOUT THE MANUAL OVERHEAD
+        </span>
+        <h1 class="ds-display home-hero-headline ds-reveal" data-stagger="1" id="hero-headline">
+          Scale finance operations <span class="ds-highlight">without</span> changing how your firm works.
+        </h1>
+        <p class="ds-body-lead home-hero-lede ds-reveal" data-stagger="2">
+          Segmental helps finance teams turn firm-specific rules, prior decisions, ERP mappings, and exception logic into accurate, workflow-ready outputs.
+        </p>
+        <div class="home-hero-actions ds-reveal" data-stagger="3">
+          <a href="#demo" class="ds-btn-primary">Book a Demo</a>
+          <a href="platform.html" class="ds-btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Context Graph — dedicated section, document-grid framing -->
+  <section class="home-cg-section" aria-labelledby="cg-title">
+    <div class="home-cg-inner">
+      <div class="home-cg-kicker">
+        <span class="ds-kicker ds-kicker--quiet">
+          <span class="ds-kicker-dot"></span>
+          THE CONTEXT GRAPH
+        </span>
+      </div>
+      <figure class="home-cg-figure">
+        <svg
+          class="home-cg-diagram"
+          viewBox="0 0 1000 500"
+          role="img"
+          aria-labelledby="cg-title cg-desc"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="cg-title">Segmental Context Graph</title>
+          <desc id="cg-desc">A diagram showing ten input categories (entities, funds, investors, documents, clauses, obligations, exceptions, prior decisions, approval logic, ERP mappings) flowing into the deterministic Context Layer, which produces workflow-ready files as output.</desc>
+
+          <!-- Background grid pattern (very subtle, paper-tint hairlines) -->
+          <defs>
+            <pattern id="cg-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="oklch(0.929 0.009 248)" stroke-width="0.5" opacity="0.4"/>
+            </pattern>
+          </defs>
+          <rect width="1000" height="500" fill="url(#cg-grid)"/>
+
+          <!-- Input edges first so the bullets and labels overlay them.
+               Each path starts at x=210 (just right of the longest label)
+               and merges directly at the Context Layer's left edge
+               (440, 230). Cubic bezier with both control points at the
+               same Y as their respective endpoints: this keeps the
+               curve horizontal as it leaves the label and horizontal
+               as it enters the box, with the bend confined to the
+               middle third of the path. -->
+          <path class="cg-edge cg-edge-input" d="M 210 80  C 287 80,  363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 114 C 287 114, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 148 C 287 148, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 182 C 287 182, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 216 C 287 216, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 250 C 287 250, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 284 C 287 284, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 318 C 287 318, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 352 C 287 352, 363 230, 440 230"/>
+          <path class="cg-edge cg-edge-input" d="M 210 386 C 287 386, 363 230, 440 230"/>
+
+          <!-- Output edge from the Context Layer's right edge to the
+               Output box's left edge. -->
+          <line class="cg-edge cg-edge-output" x1="680" y1="230" x2="760" y2="230"/>
+
+          <!-- Input list: 10 oxblood-dotted labels in a vertical column.
+               Each row is grouped so the entrance choreography can
+               address it as a single unit (:nth-of-type works on the
+               <g class="cg-input-row"> siblings). -->
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="80" r="3"/>
+            <text class="cg-list-label" x="48" y="84">Entities</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="114" r="3"/>
+            <text class="cg-list-label" x="48" y="118">Funds</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="148" r="3"/>
+            <text class="cg-list-label" x="48" y="152">Investors</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="182" r="3"/>
+            <text class="cg-list-label" x="48" y="186">Documents</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="216" r="3"/>
+            <text class="cg-list-label" x="48" y="220">Clauses</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="250" r="3"/>
+            <text class="cg-list-label" x="48" y="254">Obligations</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="284" r="3"/>
+            <text class="cg-list-label" x="48" y="288">Exceptions</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="318" r="3"/>
+            <text class="cg-list-label" x="48" y="322">Prior decisions</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="352" r="3"/>
+            <text class="cg-list-label" x="48" y="356">Approval logic</text>
+          </g>
+          <g class="cg-input-row">
+            <circle class="cg-bullet" cx="30" cy="386" r="3"/>
+            <text class="cg-list-label" x="48" y="390">ERP mappings</text>
+          </g>
+
+          <!-- Central anchor: the Context Layer. Sharp 0px corners,
+               Paper Elevated fill, oxblood border. -->
+          <g class="cg-anchor-group">
+            <rect class="cg-anchor-rect" x="440" y="180" width="240" height="100"/>
+            <text class="cg-anchor-kicker" x="560" y="206" text-anchor="middle">SEGMENTAL</text>
+            <text class="cg-anchor-title"  x="560" y="240" text-anchor="middle">Context Layer</text>
+            <text class="cg-anchor-meta"   x="560" y="262" text-anchor="middle">resolved · queryable · auditable</text>
+          </g>
+
+          <!-- Output box on the right. -->
+          <g class="cg-output-group">
+            <rect class="cg-output-rect" x="760" y="205" width="200" height="50"/>
+            <text class="cg-output-label" x="780" y="223">OUTPUT</text>
+            <text class="cg-output-title" x="780" y="245">Workflow-ready files</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Stats Band -->
+  <section class="ds-stats-band" aria-label="Key metrics">
+    <div class="ds-stats-inner">
+      <div class="ds-stat">
+        <span class="ds-stat-figure">98%+</span>
+        <span class="ds-stat-label">Auditable accuracy across prior decisions</span>
+      </div>
+      <div class="ds-stat">
+        <span class="ds-stat-figure">ZERO</span>
+        <span class="ds-stat-label">Hallucinations by design</span>
+      </div>
+      <div class="ds-stat">
+        <span class="ds-stat-figure">$1T+</span>
+        <span class="ds-stat-label">AUA represented across deployments</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison ledger: Today vs With Segmental -->
+  <section class="home-section" id="comparison" aria-labelledby="compare-h">
+    <div class="home-section-inner">
+      <div class="home-compare-grid">
+        <div class="home-section-kicker">
+          <span class="ds-kicker ds-kicker--quiet">
+            <span class="ds-kicker-dot"></span>
+            THE DIFFERENCE
+          </span>
+        </div>
+        <div class="home-compare-body">
+          <h2 class="ds-headline" id="compare-h">
+            From manual translation to workflow-ready outputs.
+          </h2>
+
+          <div class="home-compare">
+            <div class="hc-cell hc-head hc-corner" aria-hidden="true"></div>
+            <div class="hc-cell hc-head">
+              <span class="hc-colhead-label">Today</span>
+              <p class="hc-colhead-summary">Finance teams interpret documents, check prior decisions, map exceptions, prepare ERP inputs, and reconcile outputs by hand.</p>
+            </div>
+            <div class="hc-cell hc-head hc-seg">
+              <span class="hc-colhead-label">With Segmental</span>
+              <p class="hc-colhead-summary">Segmental applies your firm’s rules, mappings, approvals, and precedents directly to the workflow, producing structured outputs your team can review, export, and use.</p>
+            </div>
+
+            <div class="hc-cell hc-rowlabel">Source documents</div>
+            <div class="hc-cell">
+              <span class="hc-mini">Today</span>
+              <p class="hc-text">Reviewed manually across agreements, notices, files, and supporting materials.</p>
+            </div>
+            <div class="hc-cell hc-seg">
+              <span class="hc-mini">With Segmental</span>
+              <p class="hc-text">Parsed against the rules and precedents your firm already uses.</p>
+            </div>
+
+            <div class="hc-cell hc-rowlabel">Exceptions</div>
+            <div class="hc-cell">
+              <span class="hc-mini">Today</span>
+              <p class="hc-text">Escalated, resolved, and often rediscovered the next time they appear.</p>
+            </div>
+            <div class="hc-cell hc-seg">
+              <span class="hc-mini">With Segmental</span>
+              <p class="hc-text">Captured once, applied again, and surfaced with an audit trail.</p>
+            </div>
+
+            <div class="hc-cell hc-rowlabel hc-row-last">ERP outputs</div>
+            <div class="hc-cell hc-row-last">
+              <span class="hc-mini">Today</span>
+              <p class="hc-text">Prepared through spreadsheets, manual checks, and back-and-forth review.</p>
+            </div>
+            <div class="hc-cell hc-seg hc-row-last">
+              <span class="hc-mini">With Segmental</span>
+              <p class="hc-text">Produced as workflow-ready files built around your formats, approval logic, and review process.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo callout -->
+  <section class="home-pilot-section" id="demo" aria-labelledby="demo-h">
+    <div class="home-pilot-section-inner">
+      <aside class="ds-pilot-kit">
+        <div class="ds-pilot-copy">
+          <span class="ds-kicker">
+            <span class="ds-kicker-dot"></span>
+            BOOK A DEMO
+          </span>
+          <h2 class="ds-pilot-headline" id="demo-h">
+            Walk through a real deployment.
+          </h2>
+          <p class="ds-pilot-body">
+            Give us 30 minutes of your time, and we’ll show how Segmental handles workflows comparable to yours, resolves real exceptions, and produces finance-ready outputs.
+          </p>
+        </div>
+        <div class="ds-pilot-actions">
+          <a href="mailto:hello@segmental.ai?subject=Book+a+Demo" class="ds-btn-primary">Book a Demo</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- Footer -->
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="case-studies.html">Customers</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>

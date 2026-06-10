@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+<title>Insights — Segmental AI</title>
+<meta name="description" content="Perspectives from the Segmental team on applied AI, enterprise workflows, institutional memory, and the evolution of finance operations." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  /* ============================================================
+     Insights — editorial archive built on the research-house system.
+     Same paper/oxblood palette, serif/mono families, hairline rules,
+     sharp corners, no shadows. Cards are the right affordance for an
+     archive; they are restrained (1px rule, tonal), never floating.
+     All cards are equal weight — no featured slot.
+     ============================================================ */
+
+  .insights-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3xl); }
+  @media (max-width: 1023px) { .insights-inner { padding: 0 var(--sp-lg); } }
+
+  /* --- Page header --- */
+  .insights-header { padding: var(--sp-5xl) 0 var(--sp-2xl); border-bottom: 1px solid var(--paper-rule); }
+  .insights-header-grid {
+    display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-xl);
+    align-items: start;
+  }
+  .insights-header-kicker { padding-top: var(--sp-sm); }
+  .insights-title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1;
+    letter-spacing: -0.012em; color: var(--ink-primary); margin: 0;
+    max-width: 24ch; text-wrap: balance;
+  }
+  .insights-intro {
+    margin-top: var(--sp-lg); max-width: 60ch;
+    font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 400;
+    line-height: 1.62; color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+  @media (max-width: 1023px) {
+    .insights-header { padding: var(--sp-3xl) 0 var(--sp-xl); }
+    .insights-header-grid { grid-template-columns: 1fr; gap: var(--sp-md); }
+  }
+
+  /* --- Card figure: the article's original cover --- */
+  .insights-figure { overflow: hidden; background: var(--paper-tint); }
+  .insights-figure img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 600ms var(--ease-out-quart);
+  }
+
+  /* --- Metadata + byline primitives --- */
+  .insights-meta {
+    display: flex; align-items: center; gap: var(--sp-sm); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-tertiary);
+  }
+  .insights-meta-dot { width: 3px; height: 3px; border-radius: 9999px; background: var(--ink-faint); flex-shrink: 0; }
+  .insights-byline { display: flex; align-items: center; gap: var(--sp-sm); }
+  .insights-monogram {
+    width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--paper-elevated); border: 1px solid var(--paper-rule);
+    font-family: var(--font-serif); font-weight: 600; font-size: 12px; color: var(--ink-primary);
+  }
+  .insights-byline-name { font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
+
+  /* --- Article grid (equal weight, no featured slot) --- */
+  .insights-grid-wrap { padding: var(--sp-2xl) 0 var(--sp-5xl); }
+  .insights-grid-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-md);
+    flex-wrap: wrap;
+    padding-bottom: var(--sp-md); border-bottom: 1px solid var(--paper-rule); margin-bottom: var(--sp-xl);
+  }
+  .insights-grid-head h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.375rem; letter-spacing: -0.002em; color: var(--ink-primary); margin: 0; }
+  .insights-grid-note { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-tertiary); }
+  .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-xl); }
+  @media (max-width: 1023px) { .insights-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) {
+    .insights-grid { grid-template-columns: 1fr; }
+    .insights-grid-head { flex-direction: column; align-items: flex-start; gap: var(--sp-xs); }
+  }
+
+  .insights-card {
+    display: flex; flex-direction: column; height: 100%;
+    border: 1px solid var(--paper-rule); background: var(--paper-canvas);
+    text-decoration: none; color: inherit;
+  }
+  a.insights-card { transition: border-color var(--d-standard) var(--ease-out-quart), transform var(--d-standard) var(--ease-out-quart); }
+  a.insights-card:hover { border-color: var(--ink-primary); transform: translateY(-3px); }
+  a.insights-card:hover .insights-figure img { transform: scale(1.04); }
+  a.insights-card:focus-visible { outline: 2px solid var(--oxblood-soft); outline-offset: 3px; }
+  .insights-card-figure { aspect-ratio: 3 / 2; border-bottom: 1px solid var(--paper-rule); }
+  .insights-card-body { display: flex; flex-direction: column; gap: var(--sp-sm); padding: var(--sp-lg); flex: 1 1 auto; }
+  .insights-card-title {
+    font-family: var(--font-serif); font-weight: 500; font-size: 1.1875rem; line-height: 1.26;
+    letter-spacing: -0.005em; color: var(--ink-primary); margin: 0; text-wrap: balance;
+  }
+  .insights-card-excerpt { font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.55; color: var(--ink-secondary); margin: 0; text-wrap: pretty; }
+  .insights-card-foot { margin-top: auto; padding-top: var(--sp-md); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .insights-figure img, a.insights-card { transition: none; }
+    a.insights-card:hover, a.insights-card:hover .insights-figure img { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="index.html" class="ds-nav-link">Home</a></li>
+      <li><a href="platform.html" class="ds-nav-link">Platform</a></li>
+      <li><a href="case-studies.html" class="ds-nav-link">Customers</a></li>
+      <li><a href="insights.html" class="ds-nav-link is-active">Insights</a></li>
+      <li><a href="company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="index.html#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="case-studies.html">Customers</a></li>
+    <li><a href="insights.html" class="is-active">Insights</a></li>
+    <li><a href="company.html">About Us</a></li>
+  </ul>
+  <a href="index.html#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <!-- Page header -->
+  <header class="insights-header" aria-labelledby="insights-title">
+    <div class="insights-inner insights-header-grid">
+      <div class="insights-header-kicker">
+        <span class="ds-kicker">
+          <span class="ds-kicker-dot"></span>
+          INSIGHTS
+        </span>
+      </div>
+      <div>
+        <h1 class="insights-title ds-reveal" data-stagger="1" id="insights-title">
+          Insights on the future of finance operations.
+        </h1>
+        <p class="insights-intro ds-reveal" data-stagger="2">
+          Perspectives from the Segmental team on applied AI, enterprise workflows, institutional memory, and the evolution of finance workflows.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Article grid: all cards equal weight -->
+  <section class="insights-grid-wrap" aria-label="All articles">
+    <div class="insights-inner">
+      <div class="insights-grid-head">
+        <h2>Archive</h2>
+        <span class="insights-grid-note">09 articles · JAN–MAR 2026</span>
+      </div>
+
+      <div class="insights-grid">
+
+        <a class="insights-card ds-reveal" data-stagger="3" href="insights/coding-agents-generalization-problem.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/coding-agents-generalization-problem-cover.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Coding Agents</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Mar 19, 2026</span>
+            </div>
+            <h3 class="insights-card-title">The Coding Agents' Generalization Problem</h3>
+            <p class="insights-card-excerpt">In 2026, coding agents aren't just autocomplete tools; they are teammates.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="4" href="insights/why-big-tech-cant-win-enterprise-startups-shouldnt-touch.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/why-big-tech-cant-win-enterprise-startups-shouldnt-touch-cover.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Strategy</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 29, 2026</span>
+            </div>
+            <h3 class="insights-card-title">Why Big Tech can't win the Enterprise (and why Startups shouldn't touch Consumer)</h3>
+            <p class="insights-card-excerpt">There is a structural flaw in how Big Tech innovates, and it is the single greatest advantage for Enterprise Startups today.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="5" href="insights/coding-agents-exhaustive-smart-write-code-like-get-paid.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/coding-agents-exhaustive-smart-write-code-like-get-paid-cover.jpg" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Coding Agents</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 27, 2026</span>
+            </div>
+            <h3 class="insights-card-title">Coding Agents are exhaustive, not smart. They write code like they get paid by the token.</h3>
+            <p class="insights-card-excerpt">I just spent 4 days debugging a random SegFault. The code was written by an Agent. The diagnosis was driven by an Agent.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="6" href="insights/llms-semantic-giants-epistemic-infants-why-your-agents.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/llms-semantic-giants-epistemic-infants-why-your-agents-cover.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Applied AI</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 26, 2026</span>
+            </div>
+            <h3 class="insights-card-title">LLMs are Semantic Giants, but Epistemic Infants. That is why your Agents are failing.</h3>
+            <p class="insights-card-excerpt">We need to have an honest engineering conversation about what a Large Language Model actually is, versus what we want it to be.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="7" href="insights/two-types-ai-agents-both-failing-enterprise-same-reason.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/two-types-ai-agents-both-failing-enterprise-same-reason-cover.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Enterprise AI</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 25, 2026</span>
+            </div>
+            <h3 class="insights-card-title">There are two types of AI Agents. Both are failing in the Enterprise for the same reason.</h3>
+            <p class="insights-card-excerpt">We need to stop using the word "Agent" as a catch-all.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="8" href="insights/tale-two-ais-why-demo-never-matches-reality.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/tale-two-ais-why-demo-never-matches-reality-cover.jpg" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Applied AI</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 24, 2026</span>
+            </div>
+            <h3 class="insights-card-title">The Tale of Two AIs: Why the "Demo" Never Matches the Reality</h3>
+            <p class="insights-card-excerpt">We are currently witnessing a massive schism in the AI community. There are now two distinct worlds of AI enthusiasts, and they are drifting further apart every day.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="8" href="insights/100-million-mistake-why-generic-llms-agents-crash-enterprise.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/100-million-mistake-why-generic-llms-agents-crash-enterprise-cover.jpg" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Enterprise AI</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 23, 2026</span>
+            </div>
+            <h3 class="insights-card-title">The $100 Million Mistake: Why Generic LLMs and Agents Crash in the Enterprise</h3>
+            <p class="insights-card-excerpt">I recently witnessed the AI hype train crash into the wall of enterprise reality.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="8" href="insights/why-enterprise-agents-stuck-co-pilot-wont-reach-auto-pilot.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/why-enterprise-agents-stuck-co-pilot-wont-reach-auto-pilot-cover.jpg" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Enterprise AI</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 22, 2026</span>
+            </div>
+            <h3 class="insights-card-title">Why Enterprise Agents are stuck at "Co-pilot" (and won't reach "Auto-pilot" anytime soon).</h3>
+            <p class="insights-card-excerpt">We are being sold a vision of the Agentic Future where AI autonomously navigates our workflows, fixes our bugs, and closes our tickets.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <a class="insights-card ds-reveal" data-stagger="8" href="insights/agi-wont-achieved-scaling-compute-structuring-tribal-nuance.html">
+          <div class="insights-figure insights-card-figure">
+            <img src="assets/images/insights/agi-wont-achieved-scaling-compute-structuring-tribal-nuance-cover.png" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="insights-card-body">
+            <div class="insights-meta">
+              <span>Context Infrastructure</span>
+              <span class="insights-meta-dot" aria-hidden="true"></span>
+              <span>Jan 21, 2026</span>
+            </div>
+            <h3 class="insights-card-title">AGI won't be achieved by scaling compute. It will be achieved by structuring the "Tribal Nuance" we are too lazy to capture.</h3>
+            <p class="insights-card-excerpt">We are entering the "trough of disillusionment" with Enterprise AI. The easy demos are over. The wrapper startups are churning.</p>
+            <div class="insights-card-foot">
+              <span class="insights-byline">
+                <span class="insights-monogram" aria-hidden="true">JY</span>
+                <span class="insights-byline-name">Jim Yuan</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="case-studies.html">Customers</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="index.html#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="../assets/images/favicon-64.png" />
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+<title>Why Enterprise Agents are stuck at "Co-pilot" (and won't reach "Auto-pilot" anytime soon). — Segmental AI</title>
+<meta name="description" content="We are being sold a vision of the Agentic Future where AI autonomously navigates our workflows, fixes our bugs, and closes our tickets." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<style>
+  /* ============================================================
+     Insights article — long-form reading page on the research-house
+     document grid (200px meta margin + 720px reading column).
+     ============================================================ */
+
+  .article-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3xl); }
+  @media (max-width: 1023px) { .article-inner { padding: 0 var(--sp-lg); } }
+
+  /* Back link */
+  .article-back { padding-top: var(--sp-xl); }
+  .article-back a {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-tertiary);
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    transition: color var(--d-quick) var(--ease-out-quart);
+  }
+  .article-back a:hover, .article-back a:focus-visible { color: var(--oxblood); outline: none; }
+  .article-back svg { transition: transform var(--d-quick) var(--ease-out-quart); }
+  .article-back a:hover svg { transform: translateX(-3px); }
+
+  /* Header — sits on the same document grid as the body, so the meta,
+     title, and byline share the prose column's left edge. */
+  .article-header { padding: var(--sp-2xl) 0 var(--sp-2xl); }
+  .article-header-grid > .article-header-inner { grid-column: 2; }
+  @media (max-width: 1023px) {
+    .article-header-grid > .article-header-inner { grid-column: 1; }
+  }
+  .article-meta {
+    display: flex; align-items: center; gap: var(--sp-sm); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-tertiary);
+    margin-bottom: var(--sp-lg);
+  }
+  .article-meta-dot { width: 3px; height: 3px; border-radius: 9999px; background: var(--ink-faint); flex-shrink: 0; }
+  .article-title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.14;
+    letter-spacing: -0.012em; color: var(--ink-primary); margin: 0; max-width: 28ch; text-wrap: balance;
+  }
+  .article-byline {
+    margin-top: var(--sp-xl); display: flex; align-items: center; gap: var(--sp-sm);
+    padding-top: var(--sp-md); border-top: 1px solid var(--paper-divider); max-width: 60ch;
+  }
+  .article-monogram {
+    width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--paper-elevated); border: 1px solid var(--paper-rule);
+    font-family: var(--font-serif); font-weight: 600; font-size: 13px; color: var(--ink-primary);
+  }
+  .article-byline-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink-primary); }
+  .article-byline-role { font-family: var(--font-sans); font-size: 13px; color: var(--ink-tertiary); }
+
+  /* Hero plate — the article's original cover, uncropped on a tinted band */
+  .article-hero {
+    background: var(--paper-tint); border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule);
+    overflow: hidden;
+  }
+  .article-hero img { display: block; max-width: min(1100px, 100%); max-height: 520px; width: auto; height: auto; margin: 0 auto; }
+
+  /* Body */
+  .article-body { padding: var(--sp-4xl) 0 var(--sp-3xl); }
+  .article-aside { padding-top: 6px; display: flex; flex-direction: column; gap: var(--sp-md); }
+  .article-aside-row { display: flex; flex-direction: column; gap: 2px; }
+  .article-aside-key { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); }
+  .article-aside-val { font-family: var(--font-sans); font-size: 13px; color: var(--ink-secondary); }
+  .article-prose { display: flex; flex-direction: column; gap: var(--sp-lg); }
+  .article-prose > p { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.68; color: var(--ink-primary); margin: 0; max-width: var(--measure); text-wrap: pretty; }
+  .article-prose a { color: var(--ink-primary); text-decoration: none; border-bottom: 1px solid var(--paper-rule); transition: color var(--d-quick) var(--ease-out-quart), border-color var(--d-quick) var(--ease-out-quart); }
+  .article-prose a:hover, .article-prose a:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); outline: none; }
+  .article-subhead { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.006em; color: var(--ink-primary); margin: var(--sp-lg) 0 0; max-width: var(--measure); }
+
+  .article-prose ul, .article-prose ol {
+    margin: 0; padding-left: 1.375rem; max-width: var(--measure);
+    display: flex; flex-direction: column; gap: var(--sp-sm);
+  }
+  .article-prose li { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.62; color: var(--ink-primary); text-wrap: pretty; }
+  .article-prose li::marker { color: var(--ink-tertiary); }
+
+  .article-figure { margin: var(--sp-md) 0; max-width: var(--measure); }
+  .article-figure-surface { background: var(--paper-tint); border: 1px solid var(--paper-rule); overflow: hidden; }
+  .article-figure-surface img { width: 100%; height: auto; display: block; }
+  .article-figcaption {
+    margin-top: var(--sp-sm); padding-top: var(--sp-sm); border-top: 1px solid var(--paper-divider);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-tertiary); line-height: 1.55;
+  }
+
+  .article-quote { margin: var(--sp-lg) 0; padding: var(--sp-lg) 0; border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule); max-width: var(--measure); }
+  .article-quote blockquote { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; letter-spacing: -0.005em; color: var(--ink-primary); max-width: 36ch; }
+
+  /* Source */
+  .article-source { margin-top: var(--sp-2xl); padding-top: var(--sp-lg); border-top: 1px solid var(--paper-rule); max-width: var(--measure); }
+  .article-source-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); display: block; margin-bottom: var(--sp-sm); }
+  .article-source a {
+    font-family: var(--font-sans); font-size: 15px; font-weight: 500; color: var(--ink-primary);
+    text-decoration: none; border-bottom: 1px solid var(--paper-rule); padding-bottom: 2px;
+    transition: color var(--d-quick) var(--ease-out-quart), border-color var(--d-quick) var(--ease-out-quart);
+  }
+  .article-source a:hover, .article-source a:focus-visible { color: var(--oxblood); border-bottom-color: var(--oxblood); outline: none; }
+
+  @media (max-width: 1023px) {
+    .article-aside {
+      flex-direction: row; flex-wrap: wrap; gap: var(--sp-lg);
+      padding: 0 0 var(--sp-lg); margin-bottom: var(--sp-md); border-bottom: 1px solid var(--paper-divider);
+    }
+    .article-body { padding: var(--sp-2xl) 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .article-back svg, .article-back a:hover svg { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav" aria-label="Primary">
+  <div class="ds-nav-inner">
+    <a href="../index.html" class="ds-nav-wordmark"><img class="ds-nav-mark" src="../assets/images/segmental-mark.png" alt="" width="32" height="21" /><span>Segmental AI</span></a>
+    <ul class="ds-nav-items">
+      <li><a href="../index.html" class="ds-nav-link">Home</a></li>
+      <li><a href="../platform.html" class="ds-nav-link">Platform</a></li>
+      <li><a href="../case-studies.html" class="ds-nav-link">Customers</a></li>
+      <li><a href="../insights.html" class="ds-nav-link is-active">Insights</a></li>
+      <li><a href="../company.html" class="ds-nav-link">About Us</a></li>
+    </ul>
+    <a href="../index.html#demo" class="ds-btn-primary ds-nav-cta">Book a Demo</a>
+    <button class="ds-nav-mobile-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="ds-nav-mobile-sheet">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="ds-nav-mobile-sheet" id="ds-nav-mobile-sheet" aria-label="Mobile primary navigation">
+  <ul class="ds-nav-mobile-items">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../platform.html">Platform</a></li>
+    <li><a href="../case-studies.html">Customers</a></li>
+    <li><a href="../insights.html" class="is-active">Insights</a></li>
+    <li><a href="../company.html">About Us</a></li>
+  </ul>
+  <a href="../index.html#demo" class="ds-btn-primary ds-nav-mobile-cta">Book a Demo</a>
+</div>
+
+<main>
+
+  <div class="article-inner article-back">
+    <a href="../insights.html">
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+        <path d="M15 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      Insights
+    </a>
+  </div>
+
+  <!-- Article header -->
+  <header class="article-header">
+    <div class="doc-grid article-header-grid">
+      <div class="article-header-inner">
+      <div class="article-meta">
+        <span>Enterprise AI</span>
+        <span class="article-meta-dot" aria-hidden="true"></span>
+        <span>January 22, 2026</span>
+      </div>
+      <h1 class="article-title ds-reveal" data-stagger="1">Why Enterprise Agents are stuck at "Co-pilot" (and won't reach "Auto-pilot" anytime soon).</h1>
+      <div class="article-byline ds-reveal" data-stagger="2">
+        <span class="article-monogram" aria-hidden="true">JY</span>
+        <span>
+          <span class="article-byline-name">Jim Yuan</span><br />
+          <span class="article-byline-role">Founder &amp; CEO, Segmental AI</span>
+        </span>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero plate: the article's original cover image -->
+  <figure class="article-hero">
+    <img src="../assets/images/insights/why-enterprise-agents-stuck-co-pilot-wont-reach-auto-pilot-cover.jpg" alt="Cover illustration for “Why Enterprise Agents are stuck at &quot;Co-pilot&quot; (and won't reach &quot;Auto-pilot&quot; anytime soon).”" decoding="async" />
+  </figure>
+
+  <!-- Body (document grid: meta margin + reading column) -->
+  <div class="article-body">
+    <div class="article-inner doc-grid">
+      <aside class="article-aside" aria-label="Article details">
+        <div class="article-aside-row"><span class="article-aside-key">Published</span><span class="article-aside-val">January 22, 2026</span></div>
+        <div class="article-aside-row"><span class="article-aside-key">Topic</span><span class="article-aside-val">Enterprise AI</span></div>
+        <div class="article-aside-row"><span class="article-aside-key">Author</span><span class="article-aside-val">Jim Yuan</span></div>
+      </aside>
+
+      <article class="article-prose">
+
+        <p>We are being sold a vision of the Agentic Future where AI autonomously navigates our workflows, fixes our bugs, and closes our tickets. The reality? <strong>Most enterprise agents today are glorified search bars</strong>. They are useful Co-pilots, but they are terrifying Auto-pilots. Why is the gap so wide? It’s not because the models aren't smart enough. It’s because the Enterprise Context is broken in two fundamental ways.</p>
+
+        <p>1. <strong>The Keyhole Problem (Context Limits):</strong> Enterprise knowledge is vast, but LLM memory is finite. Your proprietary data—the history of every decision, the nuance of every client interaction—was never part of the models training set. We try to fix this with RAG (Retrieval Augmented Generation), but we are effectively asking the Agent to understand a 5-year project by looking through a keyhole. Even with larger context windows, you cannot stuff the entire state of the company into a prompt. The Agent inevitably works with a partial view.</p>
+
+        <ul>
+          <li>It sees <em>the code change</em>, but not the <em>Slack thread explaining why it was changed</em>.</li>
+          <li>It sees the <em>contract</em>, but not <em>the email chain where the terms were renegotiated</em>.</li>
+        </ul>
+
+        <p>Partial context leads to partial confidence. <strong>And in mission-critical industries, you cannot automate without confidence.</strong></p>
+
+        <p>2. <strong>The Ground Truth Illusion (The Labeling Problem):</strong> This is the harder, more insidious problem. In the enterprise, there is rarely a single Ground Truth.</p>
+
+        <ul>
+          <li><strong>Conflicting Views</strong>: The Engineering docs say one thing. The Sales deck says another. The actual code does a third thing. <strong>Who is right?</strong> An Agent cannot resolve this conflict; it just <em>averages the noise</em>.</li>
+          <li><strong>The Judgment Gap</strong>: A lot of business practices <strong>aren't data at all</strong>—they are heuristics. They are judgment calls made by humans based on intuition that is never written down. Because this judgment is never captured, the data lacks labels. We have the outcome (the deal was closed), but we lack the reasoning (why we gave that discount). Without that reasoning, an Agent cannot learn the Business Physics of your company. It can mimic the output, but it cannot replicate the judgment.</li>
+        </ul>
+
+        <p><strong>The Verdict</strong> We are still in the Co-pilot era because the human is still the only System of Record for judgment. To move to Auto-pilot, <strong>we don't need smarter agents</strong>. We need Harder Data Work. We need to capture the nuances, structure the conflicting views, and turn Tribal Knowledge into a graph that an Agent can actually reason across. Until we fix the data, the Agent is just a passenger.</p>
+
+        <div class="article-source">
+          <span class="article-source-label">Source</span>
+          <a href="https://www.linkedin.com/pulse/why-enterprise-agents-stuck-co-pilot-wont-reach-auto-pilot-jim-yuan-3sy2f/" rel="noopener">Originally published on LinkedIn</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+</main>
+
+<footer class="ds-footer" aria-label="Site footer">
+  <div class="ds-footer-inner">
+    <a href="../index.html" class="ds-footer-wordmark"><img class="ds-footer-mark" src="../assets/images/segmental-mark.png" alt="" width="60" height="40" /><span>Segmental AI</span></a>
+    <div class="ds-footer-row">
+      <nav class="ds-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../platform.html">Platform</a></li>
+          <li><a href="../case-studies.html">Customers</a></li>
+          <li><a href="../insights.html">Insights</a></li>
+          <li><a href="../company.html">About Us</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html#demo" class="ds-btn-primary">Book a Demo</a>
+    </div>
+  </div>
+  <div class="ds-footer-meta">
+    <span>© 2026 Segmental AI Inc.</span>
+    <span>segmental.ai</span>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+
+</body>
+</html>
